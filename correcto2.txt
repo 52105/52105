@@ -1,0 +1,5 @@
+accion "backup" {
+    moverArchivo a "C:/documentos"
+    notificar "Proceso completado"
+    retornar resultado
+}
