@@ -22,19 +22,19 @@ comando
     ;
 
 identificador
-    : LETRA (LETRA | DIGITO)*
+    : ID
     ;
 
 ruta
-    : caracter+
+    : contenido+
     ;
 
 mensaje
-    : caracter+
+    : contenido+
     ;
 
-caracter
-    : LETRA
+contenido
+    : ID
     | DIGITO
     | '_'
     | '-'
@@ -48,8 +48,8 @@ COMILLA
     : '"'
     ;
 
-LETRA
-    : [a-zA-Z]
+ID
+    : [a-zA-Z] [a-zA-Z0-9_]*
     ;
 
 DIGITO

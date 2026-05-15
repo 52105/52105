@@ -1,3 +1,6 @@
-accion "test" {
+accion "backup" {
+    moverArchivo a "/home/docs"
     usarEscaneoProfundo
+    notificar "Proceso completado"
+    retornar resultado
 }

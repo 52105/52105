@@ -1,31 +1,67 @@
-import MiAnalizadorVisitor from './MiAnalizador/MiAnalizadorVisitor.js';
+import MiAnalizadorVisitor from './MiAnalizadorVisitor.js';
 
 export default class CustomMiAnalizadorVisitor extends MiAnalizadorVisitor {
 
     visitDsl(ctx) {
-        return ctx.accion()
-            .map(acc => this.visit(acc))
-            .join('\n');
+
+        let resultado = '';
+
+        for (let accion of ctx.accion()) {
+            resultado += this.visit(accion) + '\n';
+        }
+
+        return resultado;
     }
 
     visitAccion(ctx) {
 
-        const nombre = this.visit(ctx.nombreAccion());
+        const nombre = ctx.nombreAccion().getText().replace(/"/g, '');
 
-        const comandos = ctx.comando()
-            .map(cmd => this.visit(cmd))
-            .join('\n');
+        let codigo = `function ${nombre}() {\n`;
 
-        return `function ${nombre}() {
-${comandos}
-}`;
-    }
+        for (let cmd of ctx.comando()) {
+            codigo += '   ' + this.visit(cmd) + '\n';
+        }
 
-    visitNombreAccion(ctx) {
-        return ctx.identificador().getText();
+        codigo += '}';
+
+        return codigo;
     }
 
     visitComando(ctx) {
-        return "// comando detectado";
+
+        const texto = ctx.getText();
+
+        // usarEscaneoProfundo
+        if (texto.includes('usarEscaneoProfundo')) {
+            return 'console.log("Escaneo profundo activado");';
+        }
+
+        // retornar resultado
+        if (texto.includes('retornarresultado')) {
+            return 'return "resultado";';
+        }
+
+        // notificar
+        if (texto.includes('notificar')) {
+
+            const mensaje = texto.match(/notificar"([^"]+)"/);
+
+            if (mensaje) {
+                return `console.log("NOTIFICACION: ${mensaje[1]}");`;
+            }
+        }
+
+        // moverArchivo
+        if (texto.includes('moverArchivo')) {
+
+            const ruta = texto.match(/a"([^"]+)"/);
+
+            if (ruta) {
+                return `console.log("Moviendo archivo a: ${ruta[1]}");`;
+            }
+        }
+
+        return '// comando desconocido';
     }
 }
