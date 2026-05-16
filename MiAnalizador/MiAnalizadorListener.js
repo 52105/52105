@@ -5,66 +5,66 @@ import antlr4 from 'antlr4';
 // This class defines a complete listener for a parse tree produced by MiAnalizadorParser.
 export default class MiAnalizadorListener extends antlr4.tree.ParseTreeListener {
 
-	// Enter a parse tree produced by MiAnalizadorParser#dsl.
-	enterDsl(ctx) {
+	// Enter a parse tree produced by MiAnalizadorParser#programa.
+	enterPrograma(ctx) {
 	}
 
-	// Exit a parse tree produced by MiAnalizadorParser#dsl.
-	exitDsl(ctx) {
-	}
-
-
-	// Enter a parse tree produced by MiAnalizadorParser#accion.
-	enterAccion(ctx) {
-	}
-
-	// Exit a parse tree produced by MiAnalizadorParser#accion.
-	exitAccion(ctx) {
+	// Exit a parse tree produced by MiAnalizadorParser#programa.
+	exitPrograma(ctx) {
 	}
 
 
-	// Enter a parse tree produced by MiAnalizadorParser#nombreAccion.
-	enterNombreAccion(ctx) {
+	// Enter a parse tree produced by MiAnalizadorParser#instrucciones.
+	enterInstrucciones(ctx) {
 	}
 
-	// Exit a parse tree produced by MiAnalizadorParser#nombreAccion.
-	exitNombreAccion(ctx) {
-	}
-
-
-	// Enter a parse tree produced by MiAnalizadorParser#comando.
-	enterComando(ctx) {
-	}
-
-	// Exit a parse tree produced by MiAnalizadorParser#comando.
-	exitComando(ctx) {
+	// Exit a parse tree produced by MiAnalizadorParser#instrucciones.
+	exitInstrucciones(ctx) {
 	}
 
 
-	// Enter a parse tree produced by MiAnalizadorParser#identificador.
-	enterIdentificador(ctx) {
+	// Enter a parse tree produced by MiAnalizadorParser#instruccion.
+	enterInstruccion(ctx) {
 	}
 
-	// Exit a parse tree produced by MiAnalizadorParser#identificador.
-	exitIdentificador(ctx) {
-	}
-
-
-	// Enter a parse tree produced by MiAnalizadorParser#ruta.
-	enterRuta(ctx) {
-	}
-
-	// Exit a parse tree produced by MiAnalizadorParser#ruta.
-	exitRuta(ctx) {
+	// Exit a parse tree produced by MiAnalizadorParser#instruccion.
+	exitInstruccion(ctx) {
 	}
 
 
-	// Enter a parse tree produced by MiAnalizadorParser#mensaje.
-	enterMensaje(ctx) {
+	// Enter a parse tree produced by MiAnalizadorParser#decision.
+	enterDecision(ctx) {
 	}
 
-	// Exit a parse tree produced by MiAnalizadorParser#mensaje.
-	exitMensaje(ctx) {
+	// Exit a parse tree produced by MiAnalizadorParser#decision.
+	exitDecision(ctx) {
+	}
+
+
+	// Enter a parse tree produced by MiAnalizadorParser#condicion.
+	enterCondicion(ctx) {
+	}
+
+	// Exit a parse tree produced by MiAnalizadorParser#condicion.
+	exitCondicion(ctx) {
+	}
+
+
+	// Enter a parse tree produced by MiAnalizadorParser#sentencia.
+	enterSentencia(ctx) {
+	}
+
+	// Exit a parse tree produced by MiAnalizadorParser#sentencia.
+	exitSentencia(ctx) {
+	}
+
+
+	// Enter a parse tree produced by MiAnalizadorParser#cadena.
+	enterCadena(ctx) {
+	}
+
+	// Exit a parse tree produced by MiAnalizadorParser#cadena.
+	exitCadena(ctx) {
 	}
 
 
